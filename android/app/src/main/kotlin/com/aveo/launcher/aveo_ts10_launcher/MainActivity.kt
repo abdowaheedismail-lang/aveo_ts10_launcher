@@ -1,4 +1,4 @@
-﻿package com.aveo.launcher.aveo_ts10_launcher
+package com.aveo.launcher.aveo_ts10_launcher
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
@@ -93,10 +93,16 @@ class MainActivity : FlutterActivity() {
             return
         }
 
-        obdClient = ObdClassicClient(targetDevice.address) { data ->
-            mainHandler.post { events.success(data) }
-        }
-        obdClient?.start()
+        obdClient = ObdClassicClient(
+            context = this@MainActivity,
+            onTelemetry = { data ->
+                mainHandler.post { events.success(data) }
+            },
+            onStatus = { status ->
+                mainHandler.post { events.success(mapOf("status" to status)) }
+            }
+        )
+        obdClient?.start(targetDevice.address)
     }
 
     private fun stopObd() {
