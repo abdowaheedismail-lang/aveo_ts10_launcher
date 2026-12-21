@@ -1,0 +1,85 @@
+﻿==========================================================
+AVEO TS10 LAUNCHER - ASSETS & LOGO AUDIT
+Generated: 2026-12-21 19:59:45
+==========================================================
+
+[1] PUBSPEC ASSETS
+  assets:
+    - assets/images/
+
+  # To add assets to your application, add an assets section, like this:
+  # assets:
+  #   - images/a_dot_burr.jpeg
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+
+
+
+
+
+
+[2] PROJECT IMAGE / ICON ASSETS (assets/)
+  assets\images\album_cover.jpg | 283159 bytes | 12/11/2026 11:28:33 PM
+  assets\images\app_icon.png | 42026 bytes | 12/13/2026 1:10:49 AM
+  assets\images\aveo_car.png | 967054 bytes | 12/11/2026 11:27:53 PM
+  assets\images\car_aveo_rear.png | 1645884 bytes | 12/12/2026 12:25:10 AM
+  assets\images\sky_day_bg.png | 1335818 bytes | 12/12/2026 12:26:36 AM
+  assets\images\sky_night_bg.png | 1507102 bytes | 12/12/2026 12:26:47 AM
+
+[3] ANDROID MIPMAP & DRAWABLE LOGOS
+  android\app\src\main\res\drawable\launch_background.xml | 190 bytes | 12/11/2026 10:25:44 PM
+  android\app\src\main\res\drawable-v21\launch_background.xml | 190 bytes | 12/11/2026 10:25:44 PM
+  android\app\src\main\res\mipmap-hdpi\app_icon.png | 42026 bytes | 12/13/2026 1:10:49 AM
+  android\app\src\main\res\mipmap-hdpi\ic_launcher.png | 9525 bytes | 12/12/2026 8:50:09 AM
+  android\app\src\main\res\mipmap-mdpi\app_icon.png | 42026 bytes | 12/13/2026 1:10:49 AM
+  android\app\src\main\res\mipmap-mdpi\ic_launcher.png | 4637 bytes | 12/12/2026 8:50:09 AM
+  android\app\src\main\res\mipmap-xhdpi\app_icon.png | 42026 bytes | 12/13/2026 1:10:49 AM
+  android\app\src\main\res\mipmap-xhdpi\ic_launcher.png | 16057 bytes | 12/12/2026 8:50:09 AM
+  android\app\src\main\res\mipmap-xxhdpi\app_icon.png | 42026 bytes | 12/13/2026 1:10:49 AM
+  android\app\src\main\res\mipmap-xxhdpi\ic_launcher.png | 33160 bytes | 12/12/2026 8:50:08 AM
+  android\app\src\main\res\mipmap-xxxhdpi\app_icon.png | 42026 bytes | 12/13/2026 1:10:49 AM
+  android\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png | 56444 bytes | 12/12/2026 8:50:08 AM
+
+[4] MANIFEST ICON DECLARATIONS
+  Line 30: android:label="Aveo Drive"
+  Line 32: android:icon="@mipmap/app_icon">
+  Line 58: android:label="Aveo Drive"
+
+[5] WIDGETS USING ICONS / BRAND ASSETS
+  lib\widgets\av_media_player_card.dart:16 -> final Widget leadingIcon;
+  lib\widgets\av_media_player_card.dart:17 -> final List<Widget> bottomShortcuts;
+  lib\widgets\av_media_player_card.dart:33 -> required this.leadingIcon,
+  lib\widgets\av_media_player_card.dart:42 -> this.bottomShortcuts = const [],
+  lib\widgets\av_media_player_card.dart:71 -> child: leadingIcon,
+  lib\widgets\av_media_player_card.dart:247 -> if (bottomShortcuts.isNotEmpty)
+  lib\widgets\av_media_player_card.dart:250 -> children: bottomShortcuts,
+  lib\widgets\car_stage_view.dart:96 -> child: Image.asset(
+  lib\widgets\media_player_card.dart:116 -> leadingIcon: Icon(
+  lib\widgets\media_player_card.dart:121 -> bottomShortcuts: shortcuts,
+  lib\widgets\official_app_icon.dart:6 -> class OfficialAppIcon extends StatelessWidget {
+  lib\widgets\official_app_icon.dart:10 -> const OfficialAppIcon({
