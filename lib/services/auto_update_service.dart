@@ -6,23 +6,38 @@ import 'package:flutter/services.dart';
 class AutoUpdateService {
   static const String _apiUrl =
       'https://api.github.com/repos/abdowaheedismail-lang/aveo_ts10_launcher/releases/latest';
-  static const String currentVersion = '1.0.10';
+  static const String currentVersion = '1.0.11';
   static const MethodChannel _installerChannel =
       MethodChannel('aveo_ts10/installer');
 
   static bool _checkedThisSession = false;
+  static bool _retryScheduled = false;
+
+  static void _scheduleRetry(BuildContext context) {
+    if (_checkedThisSession || _retryScheduled) return;
+    _retryScheduled = true;
+    Future.delayed(const Duration(seconds: 15), () {
+      _retryScheduled = false;
+      if (!_checkedThisSession && context.mounted) {
+        checkOnStartup(context);
+      }
+    });
+  }
 
   static Future<void> checkOnStartup(BuildContext context) async {
     if (_checkedThisSession) return;
-    _checkedThisSession = true;
 
     try {
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
       final req = await client.getUrl(Uri.parse(_apiUrl));
       req.headers.set('Accept', 'application/vnd.github+json');
       req.headers.set('User-Agent', 'AveoTS10Launcher');
       final res = await req.close();
-      if (res.statusCode != 200) return;
+      if (res.statusCode != 200) {
+        if (context.mounted) _scheduleRetry(context);
+        return;
+      }
+      _checkedThisSession = true;
 
       final body = await res.transform(utf8.decoder).join();
       final data = jsonDecode(body) as Map<String, dynamic>;
@@ -43,7 +58,7 @@ class AutoUpdateService {
 
       _showUpdateDialog(context, rawTag, notes, apkUrl);
     } catch (_) {
-      // Silently ignore offline / network errors on startup
+      if (context.mounted) _scheduleRetry(context);
     }
   }
 
@@ -82,8 +97,11 @@ class AutoUpdateService {
                 statusText = 'جاري تحميل التحديث...';
               });
               try {
-                final client = HttpClient();
+                final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
                 final req = await client.getUrl(Uri.parse(apkUrl));
+                req.followRedirects = true;
+                req.maxRedirects = 6;
+                req.headers.set('User-Agent', 'AveoTS10Launcher');
                 final res = await req.close();
                 final total = res.contentLength;
                 final tmpFile = File('${Directory.systemTemp.path}/aveo_update_$newVersion.apk');
