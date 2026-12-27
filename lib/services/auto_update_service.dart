@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 class AutoUpdateService {
   static const String _apiUrl =
       'https://api.github.com/repos/abdowaheedismail-lang/aveo_ts10_launcher/releases/latest';
-  static const String currentVersion = '1.0.13';
+  static const String currentVersion = '1.0.14';
   static const MethodChannel _installerChannel =
       MethodChannel('aveo_ts10/installer');
 
