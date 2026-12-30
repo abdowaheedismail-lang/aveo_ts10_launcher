@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 class AutoUpdateService {
   static const String _apiUrl =
       'https://api.github.com/repos/abdowaheedismail-lang/aveo_ts10_launcher/releases/latest';
-  static const String currentVersion = '1.0.16';
+  static const String currentVersion = '1.0.17';
   static const MethodChannel _installerChannel =
       MethodChannel('aveo_ts10/installer');
 
@@ -159,8 +159,8 @@ class AutoUpdateService {
                     throw HttpException('HTTP ${res.statusCode}');
                   }
                   final total = res.contentLength;
-                  final cacheDir = Directory('/cache'); if (!await cacheDir.exists()) { await cacheDir.create(recursive: true); }
-    final tmpFile = File('${'${Directory.systemTemp.parent.path}/cache'}/aveo_update_$newVersion.apk');
+                  final cacheDir = Directory('/data/data/com.aveo.launcher.aveo_ts10_launcher/cache'); if (!await cacheDir.exists()) { await cacheDir.create(recursive: true); }
+    final tmpFile = File('${cacheDir.path}/aveo_update_$newVersion.apk');
                   if (await tmpFile.exists()) await tmpFile.delete();
                   final sink = tmpFile.openWrite();
                   int received = 0;
@@ -265,4 +265,6 @@ class AutoUpdateService {
     );
   }
 }
+
+
 
